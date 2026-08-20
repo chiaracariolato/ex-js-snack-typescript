@@ -21,19 +21,6 @@ if (typeof dato === "string") {
 
 // SNACK 2 + BONUS
 
-// Crea un type alias Dipendente che rappresenta un lavoratore con i seguenti dati:
-
-// nome → stringa
-// cognome → stringa
-// annoNascita → numero
-// sesso → Può essere solo "m" o "f".
-// anniDiServizio (array di numeri, es. [2014, 2015, 2017, 2018])
-// 🎯 BONUS
-// Il type alias Dipendente, ha anche i seguenti dati:
-
-// emailAziendale → Email assegnata al dipendente (non si può modificare)
-// contratto → Specifica il tipo di contratto del dipendente, con valori limitati a “indeterminato”, “determinato” o “freelance”.
-
 type Dipendente = {
   nome: string,
   cognome: string,
@@ -42,4 +29,26 @@ type Dipendente = {
   anniDiServizio: number[],
   readonly emailAziendale: string,
   contratto: "indeterminato" | "determinato" | "freelence"
+}
+
+
+// SNACK 3 + BONUS
+
+type Developer = Dipendente & {
+  livelloEsperienza: "Junior" | "Mid" | "Senior",
+  linguaggi?: string[],
+  certificazioni: string[]
+}
+
+type ProjectManager = Dipendente & {
+  teamSize: null | number,
+  budgetGestito?: number,
+  stakeholderPrincipali: string[]
+}
+
+type Team = {
+  nome: string,
+  progettoAttuale: null | string,
+  budget: number,
+  membri: [ProjectManager, Developer, ...Developer[]]
 }
